@@ -31,10 +31,25 @@ const studentSchema = new mongoose.Schema({
     update:{
         type: Date,
         default:Date.now
+    },
+
+    updatedAt: {
+        type: Date,
+        default: Date.now
+    },
+
+    version: {
+        type: Number,
+        default: 1
+    },
+
+    updatedBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
     }
 
 });
 
-const students = mongoose.model('students',studentSchema);
+const Student = mongoose.model('Student', studentSchema);
 
-module.exports = students;
+module.exports = Student;
