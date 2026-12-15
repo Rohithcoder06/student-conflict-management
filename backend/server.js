@@ -1,6 +1,5 @@
 const express = require('express');
 const dotenv = require('dotenv');
-const { connect } = require('mongoose');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/Authroutes');
 const {
@@ -15,7 +14,7 @@ const studentRoutes = require('./routes/studentsroutes');
 const app = express();
 
 
-dotenv.config();
+dotenv.config({ path: require('path').join(__dirname, '.env') });
 
 
 
